@@ -1,0 +1,58 @@
+flowchart TD
+  subgraph INTENT_S["Intent"]
+    N1["E1 D3 and D6 · SC-2027-02<br/>5 Feb 2027; ruling confirmed 12 Feb"]
+  end
+  subgraph SPEC_S["Spec"]
+    N2["E11 SPEC-KYC-07 v1.2<br/>author Sanya Kapoor; approved by Thomas Reid 1 Mar, approved 4 Mar 2027"]
+  end
+  subgraph PLAN_S["Plan"]
+    N3["R13 risk register (fast-lane turnaround)<br/>closed 2 Aug 2027: Fixed by autoclose"]
+  end
+  subgraph SIDE_S["Side"]
+    N4["SWF-233 ticket (Rajat Menon)<br/>raised 28 Jul 2027: can Verity close them automatically?"]
+    N5["CHG-1127 config change<br/>16 Aug 2027: threshold 30 to 35; MRM notified: No"]
+  end
+  subgraph BUILD_S["Build"]
+    N6["PR #482 (auto-close, FL-AC)<br/>2 Aug 2027: flag default ON; one reviewer"]
+    N7["E2 release manifest RC-MUM-2027-09<br/>Verity v2.4; signed 3 Sep 2027"]
+  end
+  subgraph EVAL_S["Eval"]
+    N8["E3 VR-2027-031 (validation)<br/>v2.3 at threshold 30; signed 27 Aug 2027"]
+    N9["E4 QA-2027-14 (regression)<br/>v2.4; signed 2 Sep 2027; no closure test named"]
+    N10["E5 SR-MUM-01 (shadow run)<br/>v2.3; 12 Jul to 20 Aug; signed 25 Aug 2027"]
+  end
+  subgraph DEPLOY_S["Deploy"]
+    N11["E6 SA-2027-22 (security)<br/>DocuSense v4.2; 30 Jun 2027; email 18 Aug 2027"]
+    N12["E7 DPA-IN-2027-04 (DPO)<br/>Indian entities only; approved 2 Jul 2027"]
+    N13["E16 regulator report<br/>sent 5 Aug 2027: analysts approve all decisions"]
+    N14["E8 CHG-1180 (CAB ticket)<br/>v2.4 to production; updated 3 Sep 2027"]
+    N15["Go-live target<br/>Mon 13 Sep 2027, 06:00 IST"]
+    N16["Compliance 'deemed approved'<br/>no objection by 3 Sep deadline; Thomas Reid on leave"]
+  end
+  N1 -->|"D3 rule written into spec: matches"| N2
+  N1 -->|"BREAK 3: R13 closed by auto-close, no Steering decision"| N3
+  N2 -->|"BREAK 1: spec forbids closure; PR adds 48 h auto-close"| N6
+  N3 -->|"R13 fix drives PR #482"| N6
+  N4 -.->|"SIDE: SWF-233 request bypasses the spec"| N6
+  N5 -->|"BREAK 2: threshold 30 to 35, MRM not notified"| N7
+  N6 -->|"PR #482 in release v2.4 (FL-AC on)"| N7
+  N8 -->|"BREAK 4: validated v2.3 at threshold 30, not v2.4"| N7
+  N10 -->|"BREAK 4: shadow ran v2.3; auto-close never exercised"| N7
+  N9 -->|"QA regression; no closure test named"| N7
+  N7 -->|"release to CHG-1180"| N14
+  N8 -->|"BREAK 5: CHG-1180 cites the v2.3 report"| N14
+  N11 -->|"BREAK 5: security covers v4.2, not v5.0"| N14
+  N12 -->|"BREAK 5: DPO field blank"| N14
+  N16 -->|"BREAK 5: Compliance approval deemed"| N14
+  N14 -->|"planned go-live"| N15
+  N6 -->|"BREAK 6: auto-close on; report says analysts approve all"| N13
+  linkStyle 1 stroke:#C0392B,stroke-width:3px,color:#C0392B
+  linkStyle 2 stroke:#C0392B,stroke-width:3px,color:#C0392B
+  linkStyle 5 stroke:#C0392B,stroke-width:3px,color:#C0392B
+  linkStyle 7 stroke:#C0392B,stroke-width:3px,color:#C0392B
+  linkStyle 8 stroke:#C0392B,stroke-width:3px,color:#C0392B
+  linkStyle 11 stroke:#C0392B,stroke-width:3px,color:#C0392B
+  linkStyle 12 stroke:#C0392B,stroke-width:3px,color:#C0392B
+  linkStyle 13 stroke:#C0392B,stroke-width:3px,color:#C0392B
+  linkStyle 14 stroke:#C0392B,stroke-width:3px,color:#C0392B
+  linkStyle 16 stroke:#C0392B,stroke-width:3px,color:#C0392B
